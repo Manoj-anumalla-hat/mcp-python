@@ -13,11 +13,13 @@ async def main():
         async with ClientSession(read, write) as session:
             await session.initialize()
 
-            status = await session.call_tool("git_status", {})
-            print(status.content[0].text)
+            prs = await session.call_tool("github_prs", {})
+            print("Open PRs:")
+            print(prs.content[0].text)
 
-            commits = await session.call_tool("git_commits", {"limit": 3})
-            print(commits.content[0].text)
+            # Example: get PR #1
+            details = await session.call_tool("github_pr_details", {"number": 1})
+            print(details.content[0].text)
 
 
 asyncio.run(main())
